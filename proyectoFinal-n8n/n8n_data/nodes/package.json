@@ -1,0 +1,8 @@
+{
+  "name": "installed-nodes",
+  "private": true,
+  "dependencies": {
+    "n8n-nodes-serpapi": "0.1.6",
+    "@apify/n8n-nodes-apify": "0.4.6"
+  }
+}

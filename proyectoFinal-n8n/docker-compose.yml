@@ -1,0 +1,42 @@
+# services:
+#   n8n:
+#     image: n8nio/n8n
+#     container_name: n8n-server
+#     restart: unless-stopped
+#     ports:
+#       - "5678:5678"
+#     environment:
+#       - GENERIC_TIMEZONE=Europe/Berlin
+#       - N8N_BASIC_AUTH_ACTIVE=true
+#       - N8N_BASIC_AUTH_USER=admin
+#       - N8N_BASIC_AUTH_PASSWORD=admin123
+#       - N8N_HOST=n8n.local
+#       - N8N_PORT=5678
+#       - WEBHOOK_URL=${WEBHOOK_URL}
+#       # - N8N_EXPRESS_TRUST_PROXY=true
+#       # - N8N_RUNNERS_ENABLED=true
+#       # - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+#     volumes:
+#       - ./n8n_data:/home/node/.n8n
+#       - ./doc:/data/doc
+
+
+services:
+  n8n:
+    build: .
+    container_name: n8n-server
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=admin123
+      - N8N_HOST=n8n.local
+      - N8N_PORT=5678
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - N8N_CUSTOM_EXTENSIONS=/home/node/.n8n/custom/node_modules
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+      - ./doc:/data/doc

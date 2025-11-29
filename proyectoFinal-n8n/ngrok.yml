@@ -1,0 +1,5 @@
+authtoken: 2zbI4HnN7h8pJoMlFa698o9LY2x_7uy8gMj6tysC3XTNFskWx
+tunnels:
+  n8n:
+    addr: 5678
+    proto: http
